@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fruit Burst</title>
+    <link rel="shortcut icon" href="./images/logo.png" type="image/x-icon" />
+
+    <!-- FontAwesome cdn -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- tailwind and daisy ui cdn -->
+
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@3.2.1/dist/full.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google font Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- tailwind custom classes -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        clifford: '#da373d',
+                        'nav-primary': '#F85559',
+                        'bike-primary-bg': 'rgba(231, 111, 81, 0.10)',
+                    },
+                    backgroundImage: {
+                        'banner1-bg': "url('./images/banner1.png')",
+                        'banner2-bg': "url('./images/banner2.png')",
+                        'banner3-bg': "url('./images/banner3.png')",
+                        'banner4-bg': "url('./images/banner4.png')",
+                        'team-bg': "url('./images/team.png')",
+                        'team1-bg': "url(rgba(18, 18, 18, 0.70))",
+                    },
+                    borderRadius:{
+                        'bor': "border-radius:60px",
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- custom styles -->
+    <style>
+        .font-poppins {
+            font-family: 'Poppins', sans-serif;
+        }
+        .body{
+            font-family: 'Poppins', sans-serif;
+        }
+        * {
+              margin: 0;
+        }
+        .btn:hover{
+            background-color: #F85559;
+            color: white;
+        }
+        .fa-facebook:hover {
+            color: #1877F2;
+            cursor: pointer;
+        }
+        .fa-twitter:hover {
+            color: #1DA1F2;
+            cursor: pointer;
+        }
+        .fa-instagram:hover {
+            color: #E4405F;
+            cursor: pointer;
+        }
+        .fa-linkedin-in:hover {
+            color: #0A66C2;
+            cursor: pointer;
+        }
+        .fa-youtube:hover {
+            color: #FF0000;
+            cursor: pointer;
+        }
+        .fa-apple:hover {
+            color: #1877F2;
+            cursor: pointer;
+          }
+  html {
+  scroll-behavior: smooth;
+}
+
+.carousel-item {
+  scroll-margin-top: 100px; /* adjust based on navbar height */
+}
+  </style>
+
+</head>
+
+<body>
+    <div class="navbar fixed top-0 left-0 w-full z-50 bg-red-600 rounded-full shadow-md" >
+        <div class="navbar rounded-full">
+            <div class="navbar-start">
+              <div class="dropdown">
+                <label tabindex="0" class="btn btn-ghost lg:hidden">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" border="round"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h8m-8 6h16" /></svg>
+                </label>
+                <ul tabindex="0" class="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow bg-base-100 rounded-box w-32">
+                    <li><a>Home</a></li>
+                    <li><a>About Us</a></li>
+                    <li><a>Shop</a></li>
+                    <li><a>All Fruits</a></li>
+                </ul>
+              </div>
+              <div class="navbar-center hidden lg:flex">
+                <ul class="menu text-base menu-horizontal px-1 text-white">
+                    <li><a>Home</a></li>
+                    <li><a>About Us</a></li>
+                    <li><a>Shop</a></li>
+                    <li><a>All Fruits</a></li>
+                </ul>
+            </div>
+            </div>
+            <a class="normal-case text-xl text-white"><img src="./images/logo.png" class="px-3" /><span class="font-bold text-2xl">Fruit Burst</span></a>
+          </div>
+
+          <div class="relative w-48 md:w-64">
+          <input 
+            placeholder="Search here"
+            class="w-full rounded-full py-3 pl-4 pr-10 bg-gray-100 text-sm focus:outline-none"/>
+          <i class="fa-solid fa-magnifying-glass absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 text-sm"></i>
+          </div>
+    </div>
+  
+    <div class="pt-24">
+    <div class="carousel w-full h-[580px] rounded-lg">
+        <!-- slide 1 -->
+        <div id="slide1" class="carousel-item relative w-full h-[480px] bg-banner1-bg">
+          <div>
+            <!--  badge -->
+            <div class="-mb-20 flex items-center gap-4 drop-shadow-lg bg-white p-5 w-260 absolute bottom-0 left-60">
+                <div>
+                  <img src="./images/fruit1.png" alt="">
+                    <p>Strawberry</p>
+                </div>
+                <div>
+                  <img src="./images/fruit2.png" alt="">
+                    <p>Orange</p>
+                </div>
+                <div>
+                  <img src="./images/fruit3.png" alt="">
+                    <p>Mango</p>
+                </div>
+                <div>
+                  <img src="./images/fruit4.png" alt="">
+                    <p>Strawberry</p>
+                </div>
+                <div>
+                  <img src="./images/fruit5.png" alt="">
+                    <p>Mango</p>
+                </div>
+            </div>
+        </div>
+            <div class="flex flex-col lg:flex-row gap-10 lg:p-24 text-center">
+                <div class="space-y-7 flex-1 text-center">
+                    <div class="text-center text-neutral-content">
+                      <div class="text-neutral-content">
+                        <h4 class="text-6xl font-bold text-white px-60">
+                        Exotic tastes at your <br>doorstep 
+                        </h4>
+                      </div>
+                        <div> <p class="mb-4 text-2xl text-center text-white">We supply highly quality organic products</p></div>
+                    <div><button class="btn bg-red-700 text-white mt-3 text-center">Shop Now</button></div>
+                </div>
+                </div>
+            </div>
+            <div class="absolute flex justify-between transform -translate-y-1/2 left-5 right-5 top-1/2">
+                <a href="#slide4" class="btn btn-circle">❮</a>
+                <a href="#slide2" class="btn btn-circle">❯</a>
+            </div>
+        </div>
+        <!-- slide 2 -->
+        <div id="slide2" class="carousel-item relative w-full h-[480px] bg-banner2-bg">
+          <div>
+            <!--  badge -->
+            <div class="-mb-20 flex items-center gap-4 drop-shadow-lg bg-white p-5 w-260 absolute bottom-0 left-60">
+                <div>
+                  <img src="./images/fruit1.png" alt="">
+                    <p>Strawberry</p>
+                </div>
+                <div>
+                  <img src="./images/fruit2.png" alt="">
+                    <p>Orange</p>
+                </div>
+                <div>
+                  <img src="./images/fruit3.png" alt="">
+                    <p>Mango</p>
+                </div>
+                <div>
+                  <img src="./images/fruit4.png" alt="">
+                    <p>Strawberry</p>
+                </div>
+                <div>
+                  <img src="./images/fruit5.png" alt="">
+                    <p>Mango</p>
+                </div>
+            </div>
+        </div>
+            <div class="flex flex-col lg:flex-row gap-10 lg:p-24 text-center">
+                <div class="space-y-7 flex-1 text-center">
+                    <div class="text-center text-neutral-content">
+                      <div class="text-neutral-content">
+                        <h4 class="text-6xl font-bold text-white px-60">
+                        Exotic tastes at your <br>doorstep 
+                        </h4>
+                      </div>
+                        <div> <p class="mb-4 text-2xl text-center text-white">We supply highly quality organic products</p></div>
+                    <div><button class="btn bg-nav-primary text-white mt-3 text-center">Shop Now</button></div>
+                </div>
+                </div>
+            </div>
+            <div class="absolute flex justify-between transform -translate-y-1/2 left-5 right-5 top-1/2">
+                <a href="#slide1" class="btn btn-circle">❮</a>
+                <a href="#slide3" class="btn btn-circle">❯</a>
+            </div>
+        </div>
+        <!-- slide 3 -->
+        <div id="slide3" class="carousel-item relative w-full h-[480px] bg-banner3-bg">
+          <div>
+            <!--  badge -->
+            <div class="-mb-20 flex items-center gap-4 drop-shadow-lg bg-white p-5 w-260 absolute bottom-0 left-60">
+                <div>
+                  <img src="./images/fruit1.png" alt="">
+                    <p>Strawberry</p>
+                </div>
+                <div>
+                  <img src="./images/fruit2.png" alt="">
+                    <p>Orange</p>
+                </div>
+                <div>
+                  <img src="./images/fruit3.png" alt="">
+                    <p>Mango</p>
+                </div>
+                <div>
+                  <img src="./images/fruit4.png" alt="">
+                    <p>Strawberry</p>
+                </div>
+                <div>
+                  <img src="./images/fruit5.png" alt="">
+                    <p>Mango</p>
+                </div>
+            </div>
+        </div>
+            <div class="flex flex-col lg:flex-row gap-10 lg:p-24 text-center">
+                <div class="space-y-7 flex-1 text-center">
+                    <div class="text-center text-neutral-content">
+                      <div class="text-neutral-content">
+                        <h4 class="text-6xl font-bold text-white px-60">
+                        Exotic tastes at your <br>doorstep 
+                        </h4>
+                      </div>
+                        <div> <p class="mb-4 text-2xl text-center text-white">We supply highly quality organic products</p></div>
+                    <div><button class="btn bg-nav-primary text-white mt-3 text-center">Shop Now</button></div>
+                </div>
+                </div>
+            </div>
+            <div class="absolute flex justify-between transform -translate-y-1/2 left-5 right-5 top-1/2">
+                <a href="#slide2" class="btn btn-circle">❮</a>
+                <a href="#slide4" class="btn btn-circle">❯</a>
+            </div>
+        </div>
+        <!-- slide 4 -->
+        <div id="slide4" class="carousel-item relative w-full h-[480px] bg-banner4-bg">
+          <div>
+            <!--  badge -->
+            <div class="-mb-20 flex items-center gap-4 drop-shadow-lg bg-white p-5 w-260 absolute bottom-0 left-60">
+                <div>
+                  <img src="./images/fruit1.png" alt="">
+                    <p>Strawberry</p>
+                </div>
+                <div>
+                  <img src="./images/fruit2.png" alt="">
+                    <p>Orange</p>
+                </div>
+                <div>
+                  <img src="./images/fruit3.png" alt="">
+                    <p>Mango</p>
+                </div>
+                <div>
+                  <img src="./images/fruit4.png" alt="">
+                    <p>Strawberry</p>
+                </div>
+                <div>
+                  <img src="./images/fruit5.png" alt="">
+                    <p>Mango</p>
+                </div>
+            </div>
+        </div>
+            <div class="flex flex-col lg:flex-row gap-10 lg:p-24 text-center">
+                <div class="space-y-7 flex-1 text-center">
+                    <div class="text-center text-neutral-content">
+                      <div class="text-neutral-content">
+                        <h4 class="text-6xl font-bold text-white px-60">
+                        Exotic tastes at your <br>doorstep 
+                        </h4>
+                      </div>
+                        <div> <p class="mb-4 text-2xl text-center text-white">We supply highly quality organic products</p></div>
+                    <div><button class="btn bg-nav-primary text-white mt-3 text-center">Shop Now</button></div>
+                </div>
+                </div>
+            </div>
+            <div class="absolute flex justify-between transform -translate-y-1/2 left-5 right-5 top-1/2">
+                <a href="#slide3" class="btn btn-circle">❮</a>
+                <a href="#slide1" class="btn btn-circle">❯</a>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <!-- Deal of the day section -->
+    <section class="my-24">
+            <div class="hero-content flex-col lg:flex-row-reverse flex justify-between">
+                <div class="grid grid-flow-col gap-5 text-center auto-cols-max">
+                    <div class="flex flex-col">
+                      <span class="countdown font-mono text-5xl">
+                        <span style="--value:29;"></span>
+                      </span>
+                      Days
+                    </div> 
+                    <div class="flex flex-col">
+                      <span class="countdown font-mono text-5xl">
+                        <span style="--value:15;"></span>
+                      </span>
+                      Hours
+                    </div> 
+                    <div class="flex flex-col">
+                      <span class="countdown font-mono text-5xl">
+                        <span style="--value:25;"></span>
+                      </span>
+                      Minutes
+                    </div> 
+                    <div class="flex flex-col">
+                      <span class="countdown font-mono text-5xl">
+                        <span style="--value:08;"></span>
+                      </span>
+                      Seconds
+                    </div>
+                  </div>
+              <div>
+                <h1 class="text-5xl font-bold">Deal of the day</h1>
+                <p class="py-6">Contrary to popular belief, is not simply random text. It has roots in a piece of classical <br> Latin literature from 45 BC, making it over 2000 years old.</p>
+              </div>
+            </div>
+        <div class="grid gap-10 grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
+            <!-- first review -->
+            <div class="card bg-base-100 p-9 border border-gray-200">
+                <figure><img class="w-26" src="./images/fruit6.png" alt="fruit6"></figure>
+                <div class="card-body">
+                  <p class="text-center text-2xl">12.90$ - 18.85$</p>
+                  <div class="divider"></div> 
+                  <p class="text-center">Apples</p>
+                  <div class="rating rating-lg rating-half">
+                    <input type="radio" name="rating-10" class="rating-hidden" />
+                    <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-1" />
+                    <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-2" />
+                    <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-1" checked />
+                    <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-2" />
+                    <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-1" />
+                    <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-2" />
+                    <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-1" />
+                    <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-2" />
+                    <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-1" />
+                    <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-2" />
+                  </div>
+                  <div class="text-center space-y-4 mt-4">
+                    <button class="btn" onclick="my_modal_5.showModal()">Details</button>
+                    <dialog id="my_modal_5" class="modal modal-bottom sm:modal-middle">
+                    <div class="modal-box">
+                        
+                        <figure><img class="w-26" src="./images/fruit6.png" alt="fruit6"></figure>
+                        <h3 class="font-bold text-lg mt-5">Apples</h3>
+                        <p class="py-2">Professional employees are there for you to pick the most amazing and fresh fruits.</p>
+                        <div class="rating rating-lg rating-half">
+                            <input type="radio" name="rating-10" class="rating-hidden" />
+                            <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-1" />
+                            <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-2" />
+                            <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-1" checked />
+                            <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-2" />
+                            <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-1" />
+                            <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-2" />
+                            <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-1" />
+                            <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-2" />
+                            <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-1" />
+                            <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-2" />
+                          </div>
+                        <div class="modal-action">
+                        <form method="dialog">
+                            <button class="btn text-red-500 border-red-500">Close</button>
+                                <button class="btn bg-nav-primary text-white text-center">Buy Now</button>
+                        </form>
+                        </div>
+                    </div>
+                    </dialog>
+                  </div>
+                </div>
+              </div>
+            <!-- second review -->
+            <div class="card bg-base-100 p-9 border border-gray-200">
+                <figure><img class="w-36" src="./images/fruit7.png" alt="fruit7" /></figure>
+                <div class="card-body">
+                    <p class="text-center text-2xl">12.90$ - 18.85$</p>
+                    <div class="divider"></div> 
+                    <p class="text-center">Orange</p>
+                    <div class="rating rating-lg rating-half">
+                      <input type="radio" name="rating-10" class="rating-hidden" />
+                      <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-1" />
+                      <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-2" />
+                      <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-1" checked />
+                      <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-2" />
+                      <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-1" />
+                      <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-2" />
+                      <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-1" />
+                      <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-2" />
+                      <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-1" />
+                      <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-2" />
+                    </div>
+                    <div class="text-center space-y-4 mt-4">
+                      <button class="btn" onclick="my_modal_6.showModal()">Details</button>
+                        <dialog id="my_modal_6" class="modal modal-bottom sm:modal-middle">
+                        <div class="modal-box">
+                            <figure><img class="w-26" src="./images/fruit7.png" alt="fruit6"></figure>
+                        <h3 class="font-bold text-lg mt-5">Orange</h3>
+                        <p class="py-2">Professional employees are there for you to pick the most amazing and fresh fruits.</p>
+                        <div class="rating rating-lg rating-half">
+                            <input type="radio" name="rating-10" class="rating-hidden" />
+                            <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-1" />
+                            <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-2" />
+                            <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-1" checked />
+                            <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-2" />
+                            <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-1" />
+                            <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-2" />
+                            <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-1" />
+                            <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-2" />
+                            <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-1" />
+                            <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-2" />
+                          </div>
+                            <div class="modal-action">
+                            <form method="dialog">
+                                <button class="btn text-red-500 border-red-500">Close</button>
+                                <button class="btn bg-nav-primary text-white text-center">Buy Now</button>
+                            </form>
+                            </div>
+                        </div>
+                        </dialog>
+                    </div>
+                  </div>
+              </div>
+            <!-- third review -->
+            <div class="card bg-base-100 p-9 border border-gray-200">
+                <figure><img class="w-36" src="./images/fruit8.png" alt="fruit8" /></figure>
+                <div class="card-body">
+                    <p class="text-center text-2xl">12.90$ - 18.85$</p>
+                    <div class="divider"></div> 
+                    <p class="text-center">Red Dragon</p>
+                    <div class="rating rating-lg rating-half">
+                      <input type="radio" name="rating-10" class="rating-hidden" />
+                      <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-1" />
+                      <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-2" />
+                      <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-1" checked />
+                      <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-2" />
+                      <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-1" />
+                      <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-2" />
+                      <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-1" />
+                      <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-2" />
+                      <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-1" />
+                      <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-2" />
+                    </div>
+                    <div class="text-center space-y-4 mt-4">
+                      <button class="btn" onclick="my_modal_7.showModal()">Details</button>
+                        <dialog id="my_modal_7" class="modal modal-bottom sm:modal-middle">
+                        <div class="modal-box">
+                            <figure><img class="w-26" src="./images/fruit8.png" alt="fruit6"></figure>
+                        <h3 class="font-bold text-lg mt-5">Red Dragon</h3>
+                        <p class="py-2">Professional employees are there for you to pick the most amazing and fresh fruits.</p>
+                        <div class="rating rating-lg rating-half">
+                            <input type="radio" name="rating-10" class="rating-hidden" />
+                            <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-1" />
+                            <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-2" />
+                            <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-1" checked />
+                            <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-2" />
+                            <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-1" />
+                            <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-2" />
+                            <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-1" />
+                            <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-2" />
+                            <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-1" />
+                            <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-2" />
+                          </div>
+                            <div class="modal-action">
+                            <form method="dialog">
+                                <button class="btn text-red-500 border-red-500">Close</button>
+                                <button class="btn bg-nav-primary text-white text-center">Buy Now</button>
+                            </form>
+                            </div>
+                        </div>
+                        </dialog>
+                    </div>
+                  </div>
+              </div>
+              <!-- fourth review -->
+            <div class="card bg-base-100 p-9 border border-gray-200">
+                <figure><img class="w-36" src="./images/fruit9.png" alt="fruit9" /></figure>
+                <div class="card-body">
+                    <p class="text-center text-2xl">12.90$ - 18.85$</p>
+                    <div class="divider"></div> 
+                    <p class="text-center">Banana</p>
+                    <div class="rating rating-lg rating-half">
+                      <input type="radio" name="rating-10" class="rating-hidden" />
+                      <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-1" />
+                      <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-2" />
+                      <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-1" checked />
+                      <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-2" />
+                      <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-1" />
+                      <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-2" />
+                      <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-1" />
+                      <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-2" />
+                      <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-1" />
+                      <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-2" />
+                    </div>
+                    <div class="text-center space-y-4 mt-4">
+                      <button class="btn" onclick="my_modal_8.showModal()">Details</button>
+                        <dialog id="my_modal_8" class="modal modal-bottom sm:modal-middle">
+                        <div class="modal-box">
+                            <figure><img class="w-26" src="./images/fruit9.png" alt="fruit6"></figure>
+                        <h3 class="font-bold text-lg mt-5">Banana</h3>
+                        <p class="py-2">Professional employees are there for you to pick the most amazing and fresh fruits.</p>
+                        <div class="rating rating-lg rating-half">
+                            <input type="radio" name="rating-10" class="rating-hidden" />
+                            <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-1" />
+                            <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-2" />
+                            <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-1" checked />
+                            <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-2" />
+                            <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-1" />
+                            <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-2" />
+                            <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-1" />
+                            <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-2" />
+                            <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-1" />
+                            <input type="radio" name="rating-10" class="bg-red-500 mask mask-star-2 mask-half-2" />
+                          </div>
+                            <div class="modal-action">
+                            <form method="dialog">
+                                <button class="btn text-red-500 border-red-500">Close</button>
+                                <button class="btn bg-nav-primary text-white text-center">Buy Now</button>
+                            </form>
+                            </div>
+                        </div>
+                        </dialog>
+                    </div>
+                  </div>
+              </div>
+              <div class="flex items-center justify-center">
+                <div>
+                  <button class="btn bg-red-700 text-white text-center px-4 py-2 gap-4">Shop All</button>
+                </div>
+              </div>
+        </div>
+    </section>
+
+    <!-- Meet the team section -->
+    <div class="w-full lg:h-[500px] py-4">
+        <div class="relative w-full bg-team-bg contrast-50 hover:contrast-100">
+            <div class="flex flex-col lg:flex-row gap-20 p-4 lg:p-10">
+                <div class="space-y-3 flex-1 text-center">
+                    <div class="text-center text-neutral-content">
+                          <h3 class="mb-3 text-3xl font-bold text-white">
+                            Meet the team section
+                          </h3>
+                          <p class="mb-4 text-2xl text-white">Contrary to popular belief, is not simply random text. It has roots in a piece of classical <br> Latin literature from 45 BC, making it over 2000 years old.</p>
+                    
+                          <div class="grid gap-10 grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
+                            <!-- first review -->
+                            <div class="card p-3">
+                                <figure><img class="w-40" src="./images/member1.png" alt="member1"></figure>
+                                <div class="card-body">
+                                  <p class="text-center text-2xl text-white">Awlad Hossain</p>
+                                  <p class="text-center text-white">Fruits Expert</p>
+                                  <div class="text-center space-y-4 mt-4">
+                                    <i class="fa-brands fa-twitter text-2xl"></i>
+                                    <i class="fa-brands fa-facebook text-2xl"></i>
+                                    <i class="fa-brands fa-linkedin-in text-2xl"></i>
+                                  </div>
+                                </div>
+                              </div>
+                            <!-- second review -->
+                            <div class="card p-3">
+                                <figure><img class="w-40" src="./images/member2.png" alt="member1"></figure>
+                                <div class="card-body">
+                                  <p class="text-center text-2xl text-white">Safia Chowdhury</p>
+                                  <p class="text-center text-white">Fruits Expert</p>
+                                  <div class="text-center space-y-4 mt-4">
+                                    <i class="fa-brands fa-twitter text-2xl"></i>
+                                    <i class="fa-brands fa-facebook text-2xl"></i>
+                                    <i class="fa-brands fa-linkedin-in text-2xl"></i>
+                                  </div>
+                                </div>
+                              </div>
+                            <!-- third review -->
+                            <div class="card p-3">
+                                <figure><img class="w-40" src="./images/member3.png" alt="member1"></figure>
+                                <div class="card-body">
+                                  <p class="text-center text-2xl text-white">Rokib Hossain</p>
+                                  <p class="text-center text-white">Fruits Expert</p>
+                                  <div class="text-center space-y-4 mt-4">
+                                    <i class="fa-brands fa-twitter text-2xl"></i>
+                                    <i class="fa-brands fa-facebook text-2xl"></i>
+                                    <i class="fa-brands fa-linkedin-in text-2xl"></i>
+                                  </div>
+                                </div>
+                              </div>
+                              <!-- fourth review -->
+                              <div class="card p-3">
+                                <figure><img class="w-40" src="./images/member4.png" alt="member1"></figure>
+                                <div class="card-body">
+                                  <p class="text-center text-2xl text-white">Chaity</p>
+                                  <p class="text-center text-white">Fruits Expert</p>
+                                  <div class="text-center space-y-4 mt-4 justify-items-center">
+                                    <i class="fa-brands fa-twitter text-2xl"></i>
+                                    <i class="fa-brands fa-facebook text-2xl"></i>
+                                    <i class="fa-brands fa-linkedin-in text-2xl"></i>
+                                  </div>
+                                </div>
+                              </div>
+                        </div>
+                </div>
+                </div>
+            </div>
+        </div>
+        </div>
+
+        <!-- Why Choose Us section -->
+        <section class="max-w-7xl mx-auto px-4 mt-40">
+
+  <!-- Heading -->
+  <div class="text-center max-w-2xl mx-auto mb-12">
+    <h2 class="font-bold mb-3 text-5xl text-black">Why Choose Us</h2>
+    <p class="text-xl text-gray-500 mt-3 mb-2">
+      Contrary to popular belief, is not simply random text. It has roots in a piece <br> of classical Latin literature from 45 BC, making it over 2000 years old.
+    </p>
+  </div>
+
+  <!-- Content -->
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-10 items-center">
+
+    <!-- LEFT FEATURES -->
+    <div class="space-y-8">
+
+      <div class="flex gap-4 items-start">
+        <div class="bg-red-100 p-4 rounded-full">
+          <i class="fa-solid fa-users text-red-700"></i>
+        </div>
+        <div>
+          <h3 class="font-bold text-lg">Dedicated Team</h3>
+          <div class="divider my-2 h-px w-20 bg-red-500"></div>
+            <p>Professional employees are there for you to pick the most amazing fruits.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex gap-4 items-start">
+        <div class="bg-red-100 p-4 rounded-full">
+          <i class="fa-solid fa-heart text-red-700"></i>
+        </div>
+        <div>
+          <h3 class="font-bold text-lg">Fresh is Best</h3>
+          <div class="divider my-2 h-px w-20 bg-red-500"></div>
+          <p>
+            We always provide fresh and organic fruits directly from farms.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex gap-4 items-start">
+        <div class="bg-red-100 p-4 rounded-full">
+          <i class="fa-solid fa-award text-red-700"></i>
+        </div>
+        <div>
+          <h3 class="font-bold text-lg">Quality Assurance</h3>
+          <div class="divider my-2 h-px w-20 bg-red-500"></div>
+          <p>
+            Quality is our top priority. We never compromise.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- CENTER IMAGE -->
+    <div class="flex justify-center">
+      <img src="./images/whychoose1.png" class="w-full max-w-xs md:max-w-sm" />
+    </div>
+
+    <!-- RIGHT FEATURES -->
+    <div class="space-y-8">
+
+      <div class="flex gap-4 items-start">
+        <div>
+          <h3 class="font-bold text-lg text-right">Fast Delivery</h3>
+          <div class="divider ml-auto my-2 h-px w-20 bg-red-500"></div>
+          <p class="text-right">
+            Get your fruits delivered quickly at your doorstep.
+          </p>
+        </div>
+        <div class="bg-red-100 p-4 rounded-full">
+          <i class="fa-solid fa-truck text-red-700"></i>
+        </div>
+      </div>
+
+      <div class="flex gap-4 items-start">
+        <div>
+          <h3 class="font-bold text-lg text-right">Affordable Price</h3>
+          <div class="divider ml-auto my-2 h-px w-20 bg-red-500"></div>
+          <p class="text-right">
+            Best price guaranteed without compromising quality.
+          </p>
+        </div>
+        <div class="bg-red-100 p-4 rounded-full">
+          <i class="fa-solid fa-hand-holding-dollar text-red-700"></i>
+        </div>
+      </div>
+
+      <div class="flex gap-4 items-start">
+        <div>
+          <h3 class="font-bold text-lg text-right">Customer Satisfaction</h3>
+          <div class="divider ml-auto my-2 h-px w-20 bg-red-500"></div>
+          <p class="text-right">
+            Thousands of happy customers trust our service.
+          </p>
+        </div>
+        <div class="bg-red-100 p-4 rounded-full">
+          <i class="fa-solid fa-thumbs-up text-red-700"></i>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+        <!-- footer -->
+        <footer class="footer footer-center p-10 bg-black text-primary-content mt-40 grid gap-10 grid-row-2 md:grid-row-2 lg:grid-cols-1">
+            <nav>
+                <div class="grid grid-flow-col gap-4">
+                    <a class="btn btn-ghost normal-case text-xl text-white"><img src="./images/logo.png" />Fruit Burst</a>
+                </div>
+            </nav>
+            <nav class="grid grid-flow-col gap-6">
+              <a class="link link-hover">Home</a>
+              <a class="link link-hover">About us</a> 
+              <a class="link link-hover">Shop</a> 
+              <a class="link link-hover">All Fruits</a> 
+              <a class="link link-hover">Support</a>
+              <a class="link link-hover">My Account</a>
+            </nav> 
+            <nav>
+              <div class="grid grid-flow-col gap-7">
+                <!-- Social Media Icons -->
+                <i class="fa-brands fa-facebook fa-2xl"></i>
+                <i class="fa-brands fa-twitter fa-2xl text-blue-300"></i>
+                <i class="fa-brands fa-instagram fa-2xl text-pink-500"></i>
+                <i class="fa-brands fa-linkedin-in fa-2xl text-[#0A66C2]"></i>
+                <i class="fa-brands fa-youtube fa-2xl text-red-600"></i>
+                <i class="fa-brands fa-apple fa-2xl text-white"></i>
+          </footer>
+</body>
+</html>
